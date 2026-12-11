@@ -21,16 +21,22 @@ jobs:
         with:
           node-version: 20
 
+      - name: Extract Project ZIP
+        run: |
+          unzip -o nusakambangan-remotion-source.zip -d .
+
       - name: Install Dependencies
+        working-directory: nusakambangan-remotion
         run: npm install
 
       - name: Render Video
+        working-directory: nusakambangan-remotion
         run: npm run render
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
           name: Nusakambangan-Video
-          path: out/nusakambangan.mp4
+          path: nusakambangan-remotion/out/nusakambangan.mp4
           if-no-files-found: error
           retention-days: 7
