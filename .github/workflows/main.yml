@@ -20,6 +20,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+
+      - name: Install Unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
 
       - name: Extract Project ZIP
         run: |
@@ -29,9 +33,9 @@ jobs:
         working-directory: nusakambangan-remotion
         run: npm install
 
-      - name: Render Video
+      - name: Render Video (Software WebGL)
         working-directory: nusakambangan-remotion
-        run: npm run render
+        run: npm run render -- --gl=swangle
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
